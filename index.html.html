@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BuildNova UI Kit — Premium SaaS Components</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0A0F;
+    --bg2: #111118;
+    --bg3: #1A1A24;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #F0F0F8;
+    --muted: #8888AA;
+    --dim: #444466;
+    --purple: #6C47FF;
+    --purple-light: #9B7BFF;
+    --purple-dim: rgba(108,71,255,0.12);
+    --green: #00E5A0;
+    --green-dim: rgba(0,229,160,0.1);
+    --blue: #4488FF;
+    --blue-dim: rgba(68,136,255,0.1);
+    --red: #FF5566;
+    --red-dim: rgba(255,85,102,0.1);
+    --amber: #FFB830;
+    --amber-dim: rgba(255,184,48,0.1);
+    --radius: 8px;
+    --radius-lg: 12px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── LAYOUT ── */
+  .page { max-width: 1100px; margin: 0 auto; padding: 0 32px 80px; }
+
+  /* ── HEADER ── */
+  .site-header {
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    background: rgba(10,10,15,0.92);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+  }
+  .logo { font-weight: 800; font-size: 18px; letter-spacing: -0.5px; }
+  .logo span { color: var(--purple-light); }
+  .header-badge { background: var(--purple-dim); color: var(--purple-light); font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 100px; border: 1px solid rgba(108,71,255,0.25); letter-spacing: 0.5px; }
+
+  /* ── HERO ── */
+  .hero { padding: 72px 0 56px; text-align: center; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 6px; background: var(--purple-dim); color: var(--purple-light); font-size: 12px; font-weight: 600; padding: 5px 14px; border-radius: 100px; border: 1px solid rgba(108,71,255,0.2); margin-bottom: 24px; letter-spacing: 0.3px; }
+  .hero-title { font-size: 56px; font-weight: 800; letter-spacing: -2.5px; line-height: 1.05; margin-bottom: 16px; }
+  .hero-title span { color: var(--purple-light); }
+  .hero-sub { font-size: 18px; color: var(--muted); max-width: 480px; margin: 0 auto 32px; }
+  .hero-stats { display: flex; gap: 32px; justify-content: center; }
+  .stat { text-align: center; }
+  .stat-num { font-size: 28px; font-weight: 800; letter-spacing: -1px; color: var(--text); }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* ── SECTION ── */
+  .section { margin-bottom: 64px; }
+  .section-label {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 11px; font-weight: 700; color: var(--muted);
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 24px; padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-label::before { content: ''; width: 3px; height: 14px; background: var(--purple); border-radius: 2px; flex-shrink: 0; }
+
+  /* ── COMPONENT CARD ── */
+  .comp-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .comp-header {
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .comp-name { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.5px; }
+  .comp-tag { font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 4px; letter-spacing: 0.5px; }
+  .tag-html { background: var(--amber-dim); color: var(--amber); }
+  .tag-css { background: var(--blue-dim); color: var(--blue); }
+  .comp-body { padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+  /* ── BUTTONS ── */
+  .btn { display: inline-flex; align-items: center; gap: 8px; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 14px; padding: 10px 20px; border-radius: var(--radius); border: none; cursor: pointer; transition: all 0.15s ease; text-decoration: none; }
+  .btn-primary { background: var(--purple); color: #fff; }
+  .btn-primary:hover { background: #7C5AFF; transform: translateY(-1px); }
+  .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border2); }
+  .btn-secondary:hover { background: var(--bg3); border-color: rgba(255,255,255,0.2); }
+  .btn-ghost { background: transparent; color: var(--purple-light); padding: 10px 16px; }
+  .btn-ghost:hover { background: var(--purple-dim); }
+  .btn-danger { background: var(--red-dim); color: var(--red); border: 1px solid rgba(255,85,102,0.2); }
+  .btn-danger:hover { background: rgba(255,85,102,0.18); }
+  .btn-success { background: var(--green-dim); color: var(--green); border: 1px solid rgba(0,229,160,0.2); }
+  .btn-success:hover { background: rgba(0,229,160,0.18); }
+  .btn-sm { padding: 6px 14px; font-size: 12px; }
+  .btn-lg { padding: 14px 28px; font-size: 16px; }
+  .btn-icon { width: 38px; height: 38px; padding: 0; justify-content: center; border-radius: var(--radius); background: var(--bg3); color: var(--muted); border: 1px solid var(--border); }
+  .btn-icon:hover { color: var(--text); border-color: var(--border2); }
+  .btn-loading { opacity: 0.7; pointer-events: none; }
+  .btn-loading::after { content: ''; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── BADGES ── */
+  .badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 100px; letter-spacing: 0.3px; }
+  .badge-purple { background: var(--purple-dim); color: var(--purple-light); border: 1px solid rgba(108,71,255,0.2); }
+  .badge-green { background: var(--green-dim); color: var(--green); border: 1px solid rgba(0,229,160,0.2); }
+  .badge-blue { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(68,136,255,0.2); }
+  .badge-red { background: var(--red-dim); color: var(--red); border: 1px solid rgba(255,85,102,0.2); }
+  .badge-amber { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(255,184,48,0.2); }
+  .badge-dot::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+  /* ── INPUTS ── */
+  .input-group { display: flex; flex-direction: column; gap: 6px; width: 260px; }
+  .input-label { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.3px; }
+  .input { font-family: 'Inter', sans-serif; background: var(--bg3); border: 1px solid var(--border2); color: var(--text); font-size: 14px; padding: 10px 14px; border-radius: var(--radius); outline: none; width: 100%; transition: border-color 0.15s; }
+  .input:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(108,71,255,0.12); }
+  .input::placeholder { color: var(--dim); }
+  .input-error { border-color: var(--red) !important; }
+  .input-success-icon { border-color: var(--green) !important; }
+  .input-hint { font-size: 11px; color: var(--muted); }
+  .input-hint.error { color: var(--red); }
+  .input-hint.success { color: var(--green); }
+  .input-with-icon { position: relative; }
+  .input-with-icon .input { padding-left: 36px; }
+  .input-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--dim); font-size: 14px; }
+  .textarea { resize: vertical; min-height: 80px; }
+
+  /* ── CARDS ── */
+  .card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; }
+  .card-hover { transition: border-color 0.15s, transform 0.15s; cursor: pointer; }
+  .card-hover:hover { border-color: var(--border2); transform: translateY(-2px); }
+  .card-featured { border-color: rgba(108,71,255,0.4); background: linear-gradient(135deg, rgba(108,71,255,0.05), var(--bg2)); }
+  .card-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .card-body { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .card-footer { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: 100%; }
+
+  /* ── PRICING ── */
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: 100%; }
+  .pricing-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px 20px; }
+  .pricing-card.featured { border-color: var(--purple); background: linear-gradient(160deg, rgba(108,71,255,0.08), var(--bg2)); position: relative; }
+  .pricing-card.featured::before { content: 'Most popular'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--purple); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 12px; border-radius: 100px; white-space: nowrap; }
+  .pricing-tier { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+  .pricing-price { font-size: 36px; font-weight: 800; letter-spacing: -1.5px; color: var(--text); margin-bottom: 4px; }
+  .pricing-price span { font-size: 14px; font-weight: 400; color: var(--muted); }
+  .pricing-desc { font-size: 12px; color: var(--muted); margin-bottom: 18px; }
+  .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+  .pricing-features li { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .pricing-features li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+
+  /* ── ALERTS ── */
+  .alert { display: flex; gap: 12px; padding: 14px 16px; border-radius: var(--radius); border: 1px solid; width: 100%; }
+  .alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .alert-title { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+  .alert-body { font-size: 12px; opacity: 0.8; }
+  .alert-info { background: var(--blue-dim); border-color: rgba(68,136,255,0.2); color: var(--blue); }
+  .alert-success { background: var(--green-dim); border-color: rgba(0,229,160,0.2); color: var(--green); }
+  .alert-warning { background: var(--amber-dim); border-color: rgba(255,184,48,0.2); color: var(--amber); }
+  .alert-danger { background: var(--red-dim); border-color: rgba(255,85,102,0.2); color: var(--red); }
+
+  /* ── AVATARS ── */
+  .avatar { border-radius: 50%; object-fit: cover; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+  .avatar-sm { width: 32px; height: 32px; font-size: 12px; }
+  .avatar-md { width: 40px; height: 40px; font-size: 14px; }
+  .avatar-lg { width: 52px; height: 52px; font-size: 18px; }
+  .avatar-purple { background: var(--purple-dim); color: var(--purple-light); border: 1px solid rgba(108,71,255,0.25); }
+  .avatar-green { background: var(--green-dim); color: var(--green); border: 1px solid rgba(0,229,160,0.25); }
+  .avatar-blue { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(68,136,255,0.25); }
+  .avatar-group { display: flex; }
+  .avatar-group .avatar { margin-left: -10px; border: 2px solid var(--bg); }
+  .avatar-group .avatar:first-child { margin-left: 0; }
+
+  /* ── PROGRESS ── */
+  .progress-wrap { width: 100%; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .progress-track { height: 6px; background: var(--bg3); border-radius: 100px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 100px; transition: width 0.6s ease; }
+  .progress-purple { background: var(--purple); }
+  .progress-green { background: var(--green); }
+  .progress-blue { background: var(--blue); }
+
+  /* ── TOGGLE ── */
+  .toggle-wrap { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .toggle { width: 40px; height: 22px; background: var(--bg3); border: 1px solid var(--border2); border-radius: 100px; position: relative; transition: background 0.2s; flex-shrink: 0; }
+  .toggle::after { content: ''; width: 16px; height: 16px; background: var(--muted); border-radius: 50%; position: absolute; top: 2px; left: 2px; transition: all 0.2s; }
+  .toggle.on { background: var(--purple); border-color: var(--purple); }
+  .toggle.on::after { left: 20px; background: #fff; }
+  .toggle-label { font-size: 13px; color: var(--muted); }
+
+  /* ── TABS ── */
+  .tabs { display: flex; gap: 2px; background: var(--bg3); border-radius: var(--radius); padding: 3px; width: fit-content; }
+  .tab { font-size: 13px; font-weight: 500; padding: 7px 16px; border-radius: 6px; cursor: pointer; color: var(--muted); transition: all 0.15s; }
+  .tab.active { background: var(--bg2); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+  .tab:hover:not(.active) { color: var(--text); }
+
+  /* ── TABLE ── */
+  .table-wrap { width: 100%; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th { text-align: left; font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: 0.5px; text-transform: uppercase; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+  tbody tr { border-bottom: 1px solid var(--border); transition: background 0.1s; }
+  tbody tr:hover { background: rgba(255,255,255,0.02); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody td { padding: 12px 14px; color: var(--muted); }
+  tbody td:first-child { color: var(--text); font-weight: 500; }
+
+  /* ── STAT CARDS ── */
+  .stat-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; }
+  .stat-card-label { font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 8px; }
+  .stat-card-value { font-size: 32px; font-weight: 800; letter-spacing: -1.5px; color: var(--text); }
+  .stat-card-change { font-size: 12px; margin-top: 6px; display: flex; align-items: center; gap: 4px; }
+  .change-up { color: var(--green); }
+  .change-down { color: var(--red); }
+  .stat-cards-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; width: 100%; }
+
+  /* ── NOTIFICATION ── */
+  .notif { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg); width: 300px; }
+  .notif-dot { width: 8px; height: 8px; background: var(--purple); border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+  .notif-title { font-size: 13px; font-weight: 600; color: var(--text); }
+  .notif-body { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .notif-time { font-size: 11px; color: var(--dim); margin-top: 4px; }
+
+  /* ── MODAL ── */
+  .modal-demo { background: var(--bg3); border-radius: var(--radius-lg); border: 1px solid var(--border2); padding: 28px; width: 360px; position: relative; }
+  .modal-title { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+  .modal-body { font-size: 13px; color: var(--muted); margin-bottom: 20px; line-height: 1.6; }
+  .modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
+  .modal-close { position: absolute; top: 16px; right: 16px; width: 28px; height: 28px; border-radius: 6px; background: var(--bg2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--muted); font-size: 14px; }
+
+  /* ── TOOLTIP ── */
+  .tooltip-wrap { position: relative; display: inline-flex; }
+  .tooltip-tip { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 6px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.15s; }
+  .tooltip-tip::after { content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); border: 5px solid transparent; border-top-color: var(--text); }
+  .tooltip-wrap:hover .tooltip-tip { opacity: 1; }
+
+  /* ── FOOTER ── */
+  .kit-footer { border-top: 1px solid var(--border); margin-top: 48px; padding-top: 32px; display: flex; align-items: center; justify-content: space-between; }
+  .kit-footer-logo { font-weight: 800; font-size: 16px; }
+  .kit-footer-logo span { color: var(--purple-light); }
+  .kit-footer-text { font-size: 12px; color: var(--dim); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero-title { font-size: 36px; }
+    .pricing-grid, .card-grid, .stat-cards-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="logo">Build<span>Nova</span></div>
+  <div class="header-badge">UI Kit v1.0</div>
+</header>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">✦ Premium SaaS Components</div>
+    <h1 class="hero-title">Build faster.<br><span>Ship beautiful.</span></h1>
+    <p class="hero-sub">50+ ready-to-use UI components for SaaS products. Copy, paste, launch.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Components</div></div>
+      <div class="stat"><div class="stat-num">3</div><div class="stat-label">Color themes</div></div>
+      <div class="stat"><div class="stat-num">1</div><div class="stat-label">HTML file</div></div>
+    </div>
+  </div>
+
+  <!-- BUTTONS -->
+  <div class="section">
+    <div class="section-label">Buttons</div>
+    <div class="comp-card">
+      <div class="comp-header"><span class="comp-name">Variants</span><span class="comp-tag tag-html">HTML + CSS</span></div>
+      <div class="comp-body">
+        <button class="btn btn-primary">Get started</button>
+        <button class="btn btn-secondary">Learn more</button>
+        <button class="btn btn-ghost">View docs</button>
+        <button class="btn btn-success">✓ Saved</button>
+        <button class="btn btn-danger">Delete</button>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-header"><span class="comp-name">Sizes</span><span class="comp-tag tag-html">HTML + CSS</span></div>
+      <div class="comp-body">
+        <button class="btn btn-primary btn-sm">Small</button>
+        <button class="btn btn-primary">Default</button>
+        <button class="btn btn-primary btn-lg">Large</button>
+        <button class="btn btn-icon">+</button>
+        <button class="btn btn-primary btn-loading">Loading</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BADGES -->
+  <div class="section">
+    <div class="section-label">Badges & Labels</div>
+    <div class="comp-card">
+      <div class="comp-header"><span class="comp-name">Status badges</span><span class="comp-tag tag-css">CSS</span></div>
+      <div class="comp-body">
+        <span class="badge badge-purple">Pro plan</span>
+        <span class="badge badge-green badge-dot">Active</span>
+        <span class="badge badge-blue">New</span>
+        <span class="badge badge-red badge-dot">Offline</span>
+        <span class="badge badge-amber">Beta</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- INPUTS -->
+  <div class="section">
+    <div class="section-label">Form inputs</div>
+    <div class="comp-card">
+      <div class="comp-header"><span class="comp-name">Text fields</span><span class="comp-tag tag-html">HTML + CSS</span></div>
+      <div class="comp-body" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;gap:20px;flex-wrap:wrap;">
+          <div class="input-group">
+            <label class="input-label">Email address</label>
+            <input class="input" type="email" placeholder="you@example.com">
+            <span class="input-hint">We'll never share your email.</span>
+          </div>
+          <div class="input-group">
+            <label class="input-label">Password</label>
+            <div class="input-with-icon">
+              <span class="input-icon">🔒</span>
+              <input class="input" type="password" placeholder="••••••••">
+            </div>
+            <span class="input-hint error">Password must be 8+ characters.</span>
+          </div>
+          <div class="input-group">
+            <label class="input-label">Message</label>
+            <textarea class="input textarea" placeholder="Write your message..."></textarea>
+            <span class="input-hint success">Looks good!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALERTS -->
+  <div class="section">
+    <div class="section-label">Alerts & Notifications</div>
+    <div class="comp-card">
+      <div class="comp-header"><span class="comp-name">Alert variants</span><span class="comp-tag tag-html">HTML + CSS</span></div>
+      <div class="comp-body" style="flex-direction:column;align-items:stretch;">
+        <div class="alert alert-success">
+          <span class="alert-icon">✓</span>
+          <div><div class="alert-title">Changes saved</div><div class="alert-body">Your profile has been updated successfully.</div></div>
+        </div>
+        <div class="alert alert-info">
+          <span class="alert-icon">ℹ</span>
+          <div><div class="alert-title">New feature available</div><div class="alert-body">Check out our new analytics dashboard.</div></div>
+        </div>
+        <div class="alert alert-warning">
+          <span class="alert-icon">⚠</span>
+          <div><div class="alert-title">Trial ending soon</div><div class="alert-body">Your free trial ends in 3 days. Upgrade now.</div></div>
+        </div>
+        <div class="alert alert-danger">
+          <span class="alert-icon">✕</span>
+          <div><div class="alert-title">Payment failed</div><div class="alert-body">Your card was declined. Please update billing.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAT CARDS -->
+  <div class="section">
+    <div class="section-label">Metric cards</div>
+    <div class="comp-card">
+      <div class="comp-header"><span class="comp-name">Dashboard stats</span><span class="comp-tag tag-html">HTML + CSS</span></div>
+      <div class="comp-body" style="width:100%">
+        <div class="stat-cards-grid">
+          <div class="stat-card">
+            <div class="stat-card-label">Monthly revenue</div>
+            <div class="stat-card-value">$12,480</div>
+            <div class="stat-card-change change-up">↑ 18.2% vs last month</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-label">Active users</div>
+            <div class="stat-card-value">3,842</div>
+            <div class="stat-card-change change-up">↑ 6.4% this week</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-label">Churn rate</div>
+            <div class="stat-card-value">2.1%</div>
+            <div class="stat-card-change change-down">↓ 0.3% this month</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-label">Avg session</div>
+            <div class="stat-card-value">4m 22s</div>
+            <div class="stat-card-change change-up">↑ 12s vs last week</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICING -->
+  <div class="section">
+    <div class="section-label">Pricing table</div>
+    <div class="comp-card">
+      <div class="comp-header"><span class="comp-name">3-tier pricing</span><span class="comp-tag tag-html">HTML + CSS</span></div>
+      <div class="comp-body" style="width:100%">
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <div class="pricing-tier">Starter</div>
+            <div class="pricing-price">$9<span>/mo</span></div>
+            <div class="pricing-desc">Perfect for solo founders</div>
+            <ul class="pricing-features">
+              <li>3 projects</li>
+              <li>5GB storage</li>
+              <li>Email support</li>
+              <li>Basic analytics</li>
+            </ul>
+            <button class="btn btn-secondary" style="width:100%;justify-content:center;">Get started</button>
+          </div>
+          <div class="pricing-card featured">
+            <div class="pricing-tier">Pro</div>
+            <div class="pricing-price">$29<span>/mo</span></div>
+            <div class="pricing-desc">For growing teams</div>
+            <ul class="pricing-features">
+              <li>Unlimited projects</li>
+              <li>50GB storage</li>
+              <li>Priority support</li>
+              <li>Advanced analytics</li>
+            </ul>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;">Start free trial</button>
+          </div>
+          <div class="pricing-card">
+            <div class="pricing-tier">Enterprise</div>
+            <div class="pricing-price">$99<span>/mo</span></div>
+            <div class="pricing-desc">For large organizations</div>
+            <ul class="pricing-features">
+              <li>Unlimited everything</li>
+              <li>500GB storage</li>
+              <li>Dedicated support</li>
+              <li>Custom integrations</li>
+            </ul>
+            <button class="btn btn-secondary" style="width:100%;justify-content:center;">Contact sales</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARDS -->
+  <div class="section">
+    <div class="section-label">Cards</div>
+    <div class="comp-card">
+      <div class="comp-header"><span class="comp-name">Content cards</span><span class="comp-tag tag-html">HTML + CSS</span></div>
+      <div class="comp-body" style="width:100%">
+        <div class="card-grid">
+          <div class="card card-hover">
+            <div style="margin-bottom:12px;font-size:24px;">⚡</div>
+            <div class="card-title">Lightning fast</div>
+            <div class="card-body">Built for speed. Pages load in under 100ms with our edge network.</div>
+            <div class="card-footer"><span class="badge badge-green">Active</span><button class="btn btn-ghost btn-sm">Learn more →</button></div>
+          </div>
+          <div class="card card-hover card-featured">
+            <div style="margin-bottom:12px;font-size:24px;">🔒</div>
+            <div class="card-title">Enterprise security</div>
+            <div class="card-body">SOC 2 certified. End-to-end encryption for all your data at rest.</div>
+            <div class="card-footer"><span class="badge badge-purple">Featured</span><button class="btn btn-ghost btn-sm">Learn more →</button></div>
+          </div>
+          <div class="card card-hover">
+            <div style="margin-bottom:12px;font-size:24px;">📊</div>
+            <div class="card-title">Smart analytics</div>
+            <div class="card-body">Real-time insights into your product usage and user behavior.</div>
+            <div class="card-footer"><span class="badge badge-blue">New</span><button class="btn btn-ghost btn-sm">Learn more →</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="section">
+    <div class="section-label">Progress bars</div>
+    <div class="comp-card">
+      <div class="comp-header"><span class="comp-name">Progress indicators</span><span class="comp-tag tag-css">CSS</span></div>
+      <div class="comp-body" style="flex-direction:column;width:100%;gap:16px;">
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Storage used</span><span>72%</span></div>
+          <div class="progress-track"><div class="progress-fill progress-purple" style="width:72%"></div></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Tasks completed</span><span>48%</span></div>
+          <div class="progress-track"><div class="progress-fill progress-green" style="width:48%"></div></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>API quota</span><span>91%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:91%;background:var(--red);border-radius:100px;"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AVATARS + TOGGLES + TABS -->
+  <div class="section">
+    <div class="section-label">Avatars · Toggles · Tabs</div>
+    <div class="comp-card">
+      <div class="comp-header"><span class="comp-name">Avatars</span><span class="comp-tag tag-css">CSS</span></div>
+      <div class="comp-body">
+        <span class="avatar avatar-sm avatar-purple">DJ</span>
+        <span class="avatar avatar-md avatar-green">BN</span>
+        <span class="avatar avatar-lg avatar-blue">AK</span>
+        <div class="avatar-group">
+          <span class="avatar avatar-md avatar-purple">DJ</span>
+          <span class="avatar avatar-md avatar-green">BN</span>
+          <span class="avatar avatar-md avatar-blue">AK</span>
+          <span class="avatar avatar-md" style="background:var(--bg3);color:var(--muted);border:2px solid var(--bg);">+4</span>
+        </div>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-header"><span class="comp-name">Toggles</span><span class="comp-tag tag-css">CSS</span></div>
+      <div class="comp-body">
+        <div class="toggle-wrap"><div class="toggle on"></div><span class="toggle-label">Notifications on</span></div>
+        <div class="toggle-wrap"><div class="toggle"></div><span class="toggle-label">Dark mode</span></div>
+        <div class="toggle-wrap"><div class="toggle on"></div><span class="toggle-label">Auto-save</span></div>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-header"><span class="comp-name">Tabs</span><span class="comp-tag tag-html">HTML + CSS</span></div>
+      <div class="comp-body">
+        <div class="tabs">
+          <div class="tab active">Overview</div>
+          <div class="tab">Analytics</div>
+          <div class="tab">Settings</div>
+          <div class="tab">Billing</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="section">
+    <div class="section-label">Data table</div>
+    <div class="comp-card">
+      <div class="comp-header"><span class="comp-name">Users table</span><span class="comp-tag tag-html">HTML + CSS</span></div>
+      <div class="comp-body" style="width:100%;padding:0;">
+        <div class="table-wrap" style="width:100%">
+          <table>
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Plan</th>
+                <th>Status</th>
+                <th>Revenue</th>
+                <th>Joined</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Arjun Mehta</td>
+                <td><span class="badge badge-purple">Pro</span></td>
+                <td><span class="badge badge-green badge-dot">Active</span></td>
+                <td>$290</td>
+                <td>Jan 2024</td>
+              </tr>
+              <tr>
+                <td>Priya Sharma</td>
+                <td><span class="badge badge-amber">Enterprise</span></td>
+                <td><span class="badge badge-green badge-dot">Active</span></td>
+                <td>$990</td>
+                <td>Mar 2024</td>
+              </tr>
+              <tr>
+                <td>Rohit Kumar</td>
+                <td><span class="comp-tag tag-css" style="border-radius:100px;padding:3px 10px;">Starter</span></td>
+                <td><span class="badge badge-red badge-dot">Churned</span></td>
+                <td>$27</td>
+                <td>Feb 2024</td>
+              </tr>
+              <tr>
+                <td>Sneha Patel</td>
+                <td><span class="badge badge-purple">Pro</span></td>
+                <td><span class="badge badge-amber badge-dot">Trial</span></td>
+                <td>$0</td>
+                <td>May 2024</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL + TOOLTIP + NOTIF -->
+  <div class="section">
+    <div class="section-label">Modal · Tooltip · Notification</div>
+    <div class="comp-card">
+      <div class="comp-header"><span class="comp-name">Modal dialog</span><span class="comp-tag tag-html">HTML + CSS</span></div>
+      <div class="comp-body">
+        <div class="modal-demo">
+          <div class="modal-close">✕</div>
+          <div class="modal-title">Delete project?</div>
+          <div class="modal-body">This action cannot be undone. All data associated with this project will be permanently removed.</div>
+          <div class="modal-actions">
+            <button class="btn btn-secondary btn-sm">Cancel</button>
+            <button class="btn btn-danger btn-sm">Delete project</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-header"><span class="comp-name">Tooltip</span><span class="comp-tag tag-css">CSS only</span></div>
+      <div class="comp-body">
+        <div class="tooltip-wrap">
+          <button class="btn btn-secondary">Hover me</button>
+          <div class="tooltip-tip">This is a tooltip!</div>
+        </div>
+        <div class="tooltip-wrap">
+          <button class="btn btn-primary">Copy link</button>
+          <div class="tooltip-tip">Copied to clipboard!</div>
+        </div>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-header"><span class="comp-name">Notification</span><span class="comp-tag tag-html">HTML + CSS</span></div>
+      <div class="comp-body">
+        <div class="notif">
+          <div class="notif-dot"></div>
+          <div>
+            <div class="notif-title">New sale on Gumroad 🎉</div>
+            <div class="notif-body">Someone just purchased NovaSaaS Template.</div>
+            <div class="notif-time">2 minutes ago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="kit-footer">
+    <div class="kit-footer-logo">Build<span>Nova</span> UI Kit</div>
+    <div class="kit-footer-text">buildnova.gumroad.com · Free updates included</div>
+  </div>
+
+</div>
+
+<script>
+  document.querySelectorAll('.toggle-wrap').forEach(w => {
+    w.addEventListener('click', () => w.querySelector('.toggle').classList.toggle('on'));
+  });
+  document.querySelectorAll('.tab').forEach(t => {
+    t.addEventListener('click', () => {
+      t.closest('.tabs').querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
